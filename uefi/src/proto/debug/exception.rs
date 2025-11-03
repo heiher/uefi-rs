@@ -142,6 +142,62 @@ impl ExceptionType {
     pub const MAX_AARCH64_EXCEPTION: Self = Self::EXCEPT_AARCH64_SERROR;
 }
 
+#[cfg(target_arch = "loongarch64")]
+impl ExceptionType {
+    /// Interrupt
+    pub const EXCEPT_LOONGARCH_INT: Self = Self(0);
+    /// Page invalid for load
+    pub const EXCEPT_LOONGARCH_PIL: Self = Self(1);
+    /// Page invalid for store
+    pub const EXCEPT_LOONGARCH_PIS: Self = Self(2);
+    /// Page invalid for instruction fetch
+    pub const EXCEPT_LOONGARCH_PIF: Self = Self(3);
+    /// Page modification
+    pub const EXCEPT_LOONGARCH_PME: Self = Self(4);
+    /// Page non-readable
+    pub const EXCEPT_LOONGARCH_PNR: Self = Self(5);
+    /// Page non-executable
+    pub const EXCEPT_LOONGARCH_PNX: Self = Self(6);
+    /// Page privilege invalid
+    pub const EXCEPT_LOONGARCH_PPI: Self = Self(7);
+    /// Address error
+    pub const EXCEPT_LOONGARCH_ADE: Self = Self(8);
+    /// Address unaligned
+    pub const EXCEPT_LOONGARCH_ALE: Self = Self(9);
+    /// Boundary checks error
+    pub const EXCEPT_LOONGARCH_BCE: Self = Self(10);
+    /// System call
+    pub const EXCEPT_LOONGARCH_SYS: Self = Self(11);
+    /// Breakpoint
+    pub const EXCEPT_LOONGARCH_BRK: Self = Self(12);
+    /// Illegal instruction
+    pub const EXCEPT_LOONGARCH_INE: Self = Self(13);
+    /// Instrution privilege error
+    pub const EXCEPT_LOONGARCH_IPE: Self = Self(14);
+    /// Floating point unit disabled
+    pub const EXCEPT_LOONGARCH_FPD: Self = Self(15);
+    /// 128-bit SIMD unit disabled
+    pub const EXCEPT_LOONGARCH_SXD: Self = Self(16);
+    /// 256-bit SIMD unit disabled
+    pub const EXCEPT_LOONGARCH_ASXD: Self = Self(17);
+    /// Floating point
+    pub const EXCEPT_LOONGARCH_FPE: Self = Self(18);
+    /// Watchpoint
+    pub const EXCEPT_LOONGARCH_WPE: Self = Self(19);
+    /// Binary translation disabled
+    pub const EXCEPT_LOONGARCH_BTD: Self = Self(20);
+    /// Binary translation
+    pub const EXCEPT_LOONGARCH_BTE: Self = Self(21);
+    /// Guest sensitive privileged resource
+    pub const EXCEPT_LOONGARCH_GSPR: Self = Self(22);
+    /// Hypervisor call
+    pub const EXCEPT_LOONGARCH_HVC: Self = Self(23);
+    /// Guest CSR modification
+    pub const EXCEPT_LOONGARCH_GCXC: Self = Self(24);
+    /// In the UEFI spec for "convenience"
+    pub const MAX_LOONGARCH64_EXCEPTION: Self = Self(64);
+}
+
 #[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
 impl ExceptionType {
     /// Instruction misaligned

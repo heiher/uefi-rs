@@ -31,16 +31,17 @@ special [UEFI variables]).
 Boot files are under `\EFI\BOOT`, and are named `BOOT<ARCH>.efi`, where
 `<ARCH>` is a short architecture name.
 
-|Architecture  |File name       |
-|--------------|----------------|
-|Intel 32-bit  |BOOTIA32.EFI    |
-|X86_64        |BOOTX64.EFI     |
-|Itanium       |BOOTIA64.EFI    |
-|AArch32       |BOOTARM.EFI     |
-|AArch64       |BOOTAA64.EFI    |
-|RISC-V 32-bit |BOOTRISCV32.EFI |
-|RISC-V 64-bit |BOOTRISCV64.EFI |
-|RISC-V 128-bit|BOOTRISCV128.EFI|
+|Architecture  |File name          |
+|--------------|-------------------|
+|Intel 32-bit  |BOOTIA32.EFI       |
+|X86_64        |BOOTX64.EFI        |
+|Itanium       |BOOTIA64.EFI       |
+|AArch32       |BOOTARM.EFI        |
+|AArch64       |BOOTAA64.EFI       |
+|RISC-V 32-bit |BOOTRISCV32.EFI    |
+|RISC-V 64-bit |BOOTRISCV64.EFI    |
+|RISC-V 128-bit|BOOTRISCV128.EFI   |
+|LoongArch64   |BOOTLOONGARCH64.EFI|
 
 [GPT]: https://en.wikipedia.org/wiki/GUID_Partition_Table
 [GUID]: guid.md

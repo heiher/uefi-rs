@@ -180,6 +180,8 @@ pub enum ProcessorArch: u32 => {
     RISCV_64    = 0x5064,
     /// RISC-V 128-bit
     RISCV_128   = 0x5128,
+    /// LoongArch 64-bit
+    LOONGARCH_64 = 0x6264,
 }}
 
 /// Debug Port [`Protocol`].

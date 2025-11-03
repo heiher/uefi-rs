@@ -13,6 +13,9 @@ pub enum UefiArch {
     #[value(name = "x86_64")]
     #[default]
     X86_64,
+
+    #[value(name = "loongarch64")]
+    LoongArch64,
 }
 
 impl UefiArch {
@@ -21,6 +24,7 @@ impl UefiArch {
             Self::AArch64 => "aarch64",
             Self::IA32 => "ia32",
             Self::X86_64 => "x86_64",
+            Self::LoongArch64 => "loongarch64",
         }
     }
 
@@ -29,6 +33,7 @@ impl UefiArch {
             Self::AArch64 => "aarch64-unknown-uefi",
             Self::IA32 => "i686-unknown-uefi",
             Self::X86_64 => "x86_64-unknown-uefi",
+            Self::LoongArch64 => "loongarch64-unknown-uefi",
         }
     }
 }

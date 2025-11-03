@@ -145,6 +145,21 @@ fn test_debug_support() {
                         .register_exception_callback(0, None, ExceptionType::EXCEPT_AARCH64_SERROR)
                         .expect("Error while deregistering exception callback");
                 },
+                #[cfg(target_arch = "loongarch64")]
+                ProcessorArch::LOONGARCH_64 => unsafe {
+                    info!("Registering exception callback");
+                    debug_support
+                        .register_exception_callback(
+                            0,
+                            Some(exception_callback),
+                            ExceptionType::EXCEPT_LOONGARCH_INE,
+                        )
+                        .expect("Error while registering exception callback");
+                    info!("Deregistering exception callback");
+                    debug_support
+                        .register_exception_callback(0, None, ExceptionType::EXCEPT_LOONGARCH_INE)
+                        .expect("Error while deregistering exception callback");
+                },
                 // if we reach this, we're running on an arch that `cargo xtask run` doesn't support
                 // TODO: Add match arms as we support testing on more archs
                 _ => unreachable!(),

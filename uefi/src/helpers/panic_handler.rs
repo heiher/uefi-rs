@@ -55,6 +55,13 @@ fn panic_handler(info: &core::panic::PanicInfo) -> ! {
                             core::arch::asm!("hlt 420", options(nomem, nostack));
                         }
                     }
+                } else if #[cfg(target_arch = "loongarch64")] {
+                    loop {
+                        unsafe {
+                            // Try to at least keep CPU from running at 100%
+                            core::arch::asm!("idle 0", options(nomem, nostack));
+                        }
+                    }
                 } else {
                     loop {
                         // just run forever dammit how do you return never anyway

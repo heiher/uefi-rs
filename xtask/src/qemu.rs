@@ -32,6 +32,7 @@ impl From<UefiArch> for ovmf_prebuilt::Arch {
             UefiArch::AArch64 => Self::Aarch64,
             UefiArch::IA32 => Self::Ia32,
             UefiArch::X86_64 => Self::X64,
+            UefiArch::LoongArch64 => Self::Loongarch64,
         }
     }
 }
@@ -263,6 +264,7 @@ fn build_esp_dir(opt: &QemuOpt, ovmf_paths: &OvmfPaths) -> Result<PathBuf> {
         UefiArch::AArch64 => "BootAA64.efi",
         UefiArch::IA32 => "BootIA32.efi",
         UefiArch::X86_64 => "BootX64.efi",
+        UefiArch::LoongArch64 => "BootLA64.efi",
     };
 
     if let Some(example) = &opt.example {
@@ -311,6 +313,7 @@ pub fn run_qemu(arch: UefiArch, opt: &QemuOpt) -> Result<()> {
     let qemu_exe = match arch {
         UefiArch::AArch64 => "qemu-system-aarch64",
         UefiArch::IA32 | UefiArch::X86_64 => "qemu-system-x86_64",
+        UefiArch::LoongArch64 => "qemu-system-loongarch64",
     };
     let mut cmd = Command::new(qemu_exe);
 
@@ -396,6 +399,16 @@ pub fn run_qemu(arch: UefiArch, opt: &QemuOpt) -> Result<()> {
             // More info: https://github.com/tianocore/edk2/blob/62390a89c5eb477594b74b5e1911d65998a8abe2/OvmfPkg/README#L90
             cmd.args(["-chardev", "file,id=fw,path=./ovmf-firmware-debugcon.log"]);
             cmd.args(["-device", "isa-debugcon,chardev=fw,iobase=0x402"]);
+        }
+        UefiArch::LoongArch64 => {
+            // Use a generic LoongArch environment.
+            cmd.args(["-machine", "virt"]);
+
+            // A generic 64-bit LoongArch CPU.
+            cmd.args(["-cpu", "la464-loongarch-cpu"]);
+
+            // Graphics device.
+            cmd.args(["-device", "virtio-gpu-pci"]);
         }
     }
 
@@ -556,6 +569,8 @@ pub fn run_qemu(arch: UefiArch, opt: &QemuOpt) -> Result<()> {
         // indicate success. See the `shutdown` function in
         // uefi-test-runner for more details.
         UefiArch::X86_64 => 3,
+
+        UefiArch::LoongArch64 => 0,
     };
 
     if qemu_exit_code != successful_exit_code {

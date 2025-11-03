@@ -13,6 +13,7 @@ various boot services and protocols.
   You need to extract the firmware files into the `uefi-test-runner` directory.
   - For x86_64: `OVMF_CODE.fd` and `OVMF_VARS.fd`
   - For AArch64: `QEMU_EFI-pflash.raw` and `vars-template-pflash.raw`
+  - For LoongArch64: `QEMU_EFI.fd` and `QEMU_VARS.fd`
   Alternatively, install OVMF using your distro's package manager and change the paths in the script file.
   **Note**: if your distro's OVMF version is too old / does not provide these files,
   you can download [Gerd Hoffmann's builds](https://www.kraxel.org/repos/) and extract them in the local directory.

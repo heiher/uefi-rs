@@ -39,7 +39,8 @@ pub fn test() {
         target_arch = "x86",
         target_arch = "x86_64",
         target_arch = "arm",
-        target_arch = "aarch64"
+        target_arch = "aarch64",
+        target_arch = "loongarch64"
     ))]
     shim::test();
     shell::test();
@@ -94,7 +95,8 @@ mod scsi;
     target_arch = "x86",
     target_arch = "x86_64",
     target_arch = "arm",
-    target_arch = "aarch64"
+    target_arch = "aarch64",
+    target_arch = "loongarch64"
 ))]
 mod shell;
 mod shell_params;

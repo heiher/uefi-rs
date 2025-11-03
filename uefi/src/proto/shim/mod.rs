@@ -6,7 +6,8 @@
     target_arch = "x86",
     target_arch = "x86_64",
     target_arch = "arm",
-    target_arch = "aarch64"
+    target_arch = "aarch64",
+    target_arch = "loongarch64"
 ))]
 
 use crate::proto::unsafe_protocol;
@@ -57,7 +58,11 @@ macro_rules! shim_function {
     (fn $args:tt -> $return_type:ty) => (extern "sysv64" fn $args -> $return_type)
 }
 
-#[cfg(any(target_arch = "arm", target_arch = "aarch64"))]
+#[cfg(any(
+    target_arch = "arm",
+    target_arch = "aarch64",
+    target_arch = "loongarch64"
+))]
 macro_rules! shim_function {
     (fn $args:tt -> $return_type:ty) => (extern "C" fn $args -> $return_type)
 }

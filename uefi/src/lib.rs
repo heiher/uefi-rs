@@ -63,8 +63,9 @@
 //! about additional crate features below.
 //!
 //! `uefi` is compatible with all platforms that both the Rust compiler and
-//! UEFI support, such as `i686`, `x86_64`, and `aarch64`. Please note that we
-//! can't test all possible hardware/firmware/platform combinations in CI.
+//! UEFI support, such as `i686`, `x86_64`, `aarch64` and `loongarch64`. Please
+//! note that we can't test all possible hardware/firmware/platform combinations
+//! in CI.
 //!
 //! ## MSRV
 //!

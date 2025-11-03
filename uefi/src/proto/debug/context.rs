@@ -17,6 +17,7 @@ pub union SystemContext {
     ipf: *mut SystemContextIPF,
     arm: *mut SystemContextARM,
     aarch64: *mut SystemContextAARCH64,
+    loongarch64: *mut SystemContextLOONGARCH64,
 }
 
 /// System context for virtual EBC processors
@@ -644,4 +645,53 @@ pub struct SystemContextAARCH64 {
     fpsr: u64, // Floating Point Status Register
     esr: u64,  // Exception Syndrome Register
     far: u64,  // Fault Address Register
+}
+
+/// System context for LOONGARCH64 processors
+#[repr(C)]
+#[derive(Debug, Clone, Copy)]
+pub struct SystemContextLOONGARCH64 {
+    // General Purpose Registers
+    r0: u64,
+    r1: u64,
+    r2: u64,
+    r3: u64,
+    r4: u64,
+    r5: u64,
+    r6: u64,
+    r7: u64,
+    r8: u64,
+    r9: u64,
+    r10: u64,
+    r11: u64,
+    r12: u64,
+    r13: u64,
+    r14: u64,
+    r15: u64,
+    r16: u64,
+    r17: u64,
+    r18: u64,
+    r19: u64,
+    r20: u64,
+    r21: u64,
+    r22: u64,
+    r23: u64,
+    r24: u64,
+    r25: u64,
+    r26: u64,
+    r27: u64,
+    r28: u64,
+    r29: u64,
+    r30: u64,
+    r31: u64,
+    // Control and Status Registers
+    crmd: u64,
+    prmd: u64,
+    euen: u64,
+    misc: u64,
+    ecfg: u64,
+    estat: u64,
+    era: u64,
+    badv: u64,
+    badi: u64,
 }
